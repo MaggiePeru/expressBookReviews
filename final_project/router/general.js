@@ -3,6 +3,7 @@ let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
 const public_users = express.Router();
+const axios = require('axios');
 
 public_users.post("/register", (req,res) => {
   const username = req.body.username;
@@ -25,11 +26,10 @@ public_users.post("/register", (req,res) => {
 // Tarea 10: Obtener la lista de libros disponibles usando Async-Await
 public_users.get('/', async function (req, res) {
   try {
-    const getBooks = () => new Promise((resolve) => resolve(books));
-    const availableBooks = await getBooks();
-    return res.status(200).send(JSON.stringify(availableBooks, null, 4));
+    const response = await axios.get('http://localhost:5000/');
+    return res.status(200).json(response.data);
   } catch (error) {
-    return res.status(500).json({ message: "Error al recuperar los libros" });
+    return res.status(500).json({ message: "Error retrieving books", error: error.message });
   }
 });
 

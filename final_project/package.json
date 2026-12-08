@@ -1,19 +1,27 @@
 {
-  "name": "bookshop",
+  "name": "bookshop-api",
   "version": "1.0.1",
-  "description": "",
+  "description": "API REST de una librería: catálogo, registro, login con JWT y reseñas",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon index.js"
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "jest --runInBand"
   },
   "keywords": [],
-  "author": "",
-  "license": "MIT",
+  "author": "Madeleine (MaggiePeru)",
+  "license": "Apache-2.0",
   "dependencies": {
     "express": "^4.18.1",
     "express-session": "^1.17.3",
-    "jsonwebtoken": "^8.5.1",
+    "jsonwebtoken": "^8.5.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
     "nodemon": "^2.0.19"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

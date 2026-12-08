@@ -2,12 +2,11 @@ const express = require('express');
 let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
+let crearUsuario = require("./auth_users.js").crearUsuario;
 const public_users = express.Router();
-const axios = require('axios');
 
 public_users.post("/register", (req,res) => {
-  const username = req.body.username;
-  const password = req.body.password;
+  const { username, password } = req.body || {};
 
   if (!username || !password) {
     return res.status(400).json({ message: "Se requiere nombre de usuario y contraseña" });
@@ -19,21 +18,16 @@ public_users.post("/register", (req,res) => {
     return res.status(409).json({ message: "El nombre de usuario ya existe" });
   }
 
-  users.push({ "username": username, "password": password });
-  return res.status(200).json({ message: "User successfully registered. Now you can login" });
+  users.push(crearUsuario(username, password));
+  return res.status(201).json({ message: "Usuario registrado. Ya puedes iniciar sesión" });
 });
 
-// Tarea 10: Obtener la lista de libros disponibles usando Async-Await
+// Obtener la lista de todos los libros
 public_users.get('/', async function (req, res) {
-  try {
-    const response = await axios.get('http://localhost:5000/');
-    return res.status(200).json(response.data);
-  } catch (error) {
-    return res.status(500).json({ message: "Error retrieving books", error: error.message });
-  }
+  return res.status(200).send(JSON.stringify(books, null, 4));
 });
 
-// Tarea 11: Obtener detalles del libro basado en ISBN usando Promesas
+// Obtener detalles del libro basado en ISBN usando Promesas
 public_users.get('/isbn/:isbn', function (req, res) {
   const isbn = req.params.isbn;
   
@@ -51,7 +45,7 @@ public_users.get('/isbn/:isbn', function (req, res) {
     .catch((err) => res.status(404).json({ message: err }));
 });
   
-// Tarea 12: Obtener detalles del libro basado en Autor usando Async-Await
+// Obtener detalles del libro basado en Autor usando Async-Await
 public_users.get('/author/:author', async function (req, res) {
   const author = req.params.author.toLowerCase();
   
@@ -80,7 +74,7 @@ public_users.get('/author/:author', async function (req, res) {
   }
 });
 
-// Tarea 13: Obtener detalles del libro basado en Título usando Promesas
+// Obtener detalles del libro basado en Título usando Promesas
 public_users.get('/title/:title', function (req, res) {
   const title = req.params.title.toLowerCase();
 
